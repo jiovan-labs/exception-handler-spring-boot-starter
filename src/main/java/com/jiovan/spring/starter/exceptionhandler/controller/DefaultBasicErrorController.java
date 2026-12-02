@@ -136,7 +136,7 @@ public class DefaultBasicErrorController extends AbstractBasicErrorController {
                 reasons = ValidationUtilsWraps.formatReasons(binding.getAllErrors());
             }
             TextStampStruct struct = new TextStampStruct(reasons);
-            rootMessage = struct.getCompositeTextOrdering(StringUtils.SPACE);
+            rootMessage = struct.getCompositeTextOrdered(StringUtils.SPACE);
         } else if (rootCause instanceof MaliciousAccessException) {
             rootMessage = MessageSourceWraps.getMessageLookup(super.messageSource, MiscMessageConst.MALICIOUS_ACCESS_LOG, null, rootCause.getMessage(), LocaleContextHolder.getLocale());
         } else {
